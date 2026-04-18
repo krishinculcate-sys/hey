@@ -1,0 +1,2019 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>in.culcate — The stories your दादी told you</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,800;0,9..144,900;1,9..144,400;1,9..144,600&family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root {
+  --brand: #f53d00;
+  --brand-dark: #c93100;
+  --brand-tint: #ffe2d9;
+  --cream: #fef5e9;
+  --cream-deep: #f7e6cf;
+  --ink: #1a0f08;
+  --ink-soft: #3d2518;
+  --mustard: #d4a017;
+  --forest: #1e3a24;
+  --indigo: #2b1a5e;
+  --maroon: #5c1a1b;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--cream);
+  color: var(--ink);
+  line-height: 1.5;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Paper grain texture overlay */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.1 0 0 0 0 0.06 0 0 0 0 0.03 0 0 0 0.12 0'/></filter><rect width='200' height='200' filter='url(%23n)' opacity='0.6'/></svg>");
+  opacity: 0.35;
+  mix-blend-mode: multiply;
+}
+
+/* Film scan lines on hero */
+.scan-lines::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 3px,
+    rgba(26, 15, 8, 0.03) 3px,
+    rgba(26, 15, 8, 0.03) 4px
+  );
+}
+
+.serif { font-family: 'Fraunces', serif; font-variation-settings: "opsz" 144; }
+.devanagari { font-family: 'Tiro Devanagari Hindi', serif; }
+
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 32px;
+  position: relative;
+  z-index: 2;
+}
+
+/* ============ NAV ============ */
+nav.topnav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(254, 245, 233, 0.85);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(26, 15, 8, 0.08);
+}
+
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 32px;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.logo {
+  font-family: 'Fraunces', serif;
+  font-weight: 700;
+  font-size: 24px;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.logo-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--brand);
+  margin: 0 2px;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.6; transform: scale(0.85); }
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+  list-style: none;
+}
+
+.nav-links a {
+  color: var(--ink-soft);
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+
+.nav-links a:hover { color: var(--brand); }
+
+.nav-cta {
+  background: var(--ink);
+  color: var(--cream);
+  padding: 10px 20px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.2s;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.nav-cta:hover { background: var(--brand); transform: translateY(-1px); }
+
+/* ============ HERO ============ */
+.hero {
+  position: relative;
+  padding: 80px 0 100px;
+  overflow: hidden;
+  background: linear-gradient(180deg, var(--cream) 0%, var(--cream-deep) 100%);
+}
+
+.hero-bg-decor {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0.06;
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 32px;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 60px;
+  align-items: center;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--brand);
+  margin-bottom: 28px;
+}
+
+.eyebrow::before {
+  content: '';
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--brand);
+  box-shadow: 0 0 0 4px rgba(245, 61, 0, 0.15);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.hero h1 {
+  font-family: 'Fraunces', serif;
+  font-variation-settings: "opsz" 144;
+  font-weight: 500;
+  font-size: clamp(48px, 6vw, 82px);
+  line-height: 0.98;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  margin-bottom: 28px;
+}
+
+.hero h1 em {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--brand);
+}
+
+.hero h1 .dev {
+  font-family: 'Tiro Devanagari Hindi', serif;
+  font-weight: 400;
+  font-style: normal;
+  color: var(--ink);
+  display: inline-block;
+  transform: translateY(4px);
+}
+
+.hero-sub {
+  font-size: 19px;
+  line-height: 1.55;
+  color: var(--ink-soft);
+  max-width: 520px;
+  margin-bottom: 40px;
+}
+
+.hero-cta {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 48px;
+}
+
+.store-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 22px;
+  background: var(--ink);
+  color: var(--cream);
+  border-radius: 14px;
+  text-decoration: none;
+  transition: all 0.2s;
+  border: 2px solid var(--ink);
+}
+
+.store-btn:hover {
+  background: var(--brand);
+  border-color: var(--brand);
+  transform: translateY(-2px);
+}
+
+.store-btn .small { font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.8; display: block; margin-bottom: 2px; }
+.store-btn .big { font-family: 'Fraunces', serif; font-weight: 600; font-size: 17px; letter-spacing: -0.01em; }
+
+.hero-stats {
+  display: flex;
+  gap: 36px;
+  padding-top: 28px;
+  border-top: 1px solid rgba(26, 15, 8, 0.12);
+}
+
+.stat-num {
+  font-family: 'Fraunces', serif;
+  font-weight: 600;
+  font-size: 32px;
+  color: var(--brand);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.stat-label {
+  font-size: 12px;
+  color: var(--ink-soft);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-top: 6px;
+}
+
+/* ============ HERO VISUAL (retro TV) ============ */
+.hero-visual {
+  position: relative;
+  aspect-ratio: 1;
+  max-width: 520px;
+  margin-left: auto;
+}
+
+.tv-frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: var(--ink);
+  border-radius: 32px;
+  padding: 32px;
+  box-shadow:
+    0 2px 0 rgba(26, 15, 8, 0.1),
+    0 30px 60px -20px rgba(26, 15, 8, 0.4),
+    inset 0 0 0 2px rgba(255, 226, 217, 0.1);
+  transform: rotate(-2deg);
+  transition: transform 0.4s;
+}
+
+.tv-frame:hover { transform: rotate(0deg) scale(1.02); }
+
+.tv-screen {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 16px;
+  overflow: hidden;
+  background: linear-gradient(135deg, #2b1a5e 0%, #5c1a1b 50%, #f53d00 100%);
+}
+
+.tv-content {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 32px;
+  text-align: center;
+  color: var(--cream);
+}
+
+.tv-content .on-air {
+  background: var(--brand);
+  color: var(--cream);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  padding: 4px 10px;
+  border-radius: 3px;
+  margin-bottom: 20px;
+  font-family: 'DM Sans', sans-serif;
+}
+
+.tv-content .show-title {
+  font-family: 'Fraunces', serif;
+  font-weight: 700;
+  font-size: 38px;
+  line-height: 1;
+  margin-bottom: 8px;
+  letter-spacing: -0.02em;
+}
+
+.tv-content .show-title-dev {
+  font-family: 'Tiro Devanagari Hindi', serif;
+  font-size: 44px;
+  line-height: 1;
+  margin-bottom: 14px;
+  color: var(--cream);
+}
+
+.tv-content .show-meta {
+  font-size: 12px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+
+.tv-knob {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #888, #444);
+  border: 2px solid #222;
+}
+.tv-knob.k1 { top: 18px; right: 18px; }
+.tv-knob.k2 { bottom: 18px; right: 18px; }
+
+.tv-antenna {
+  position: absolute;
+  top: -60px;
+  left: 50%;
+  width: 2px;
+  height: 60px;
+  background: var(--ink);
+  transform-origin: bottom;
+}
+.tv-antenna.left { transform: translateX(-50%) rotate(-25deg); }
+.tv-antenna.right { transform: translateX(-50%) rotate(25deg); }
+
+.antenna-tip {
+  position: absolute;
+  top: -4px;
+  left: -2px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--brand);
+}
+
+.tv-shelf {
+  position: absolute;
+  bottom: -16px;
+  left: -8%;
+  right: -8%;
+  height: 8px;
+  background: var(--ink-soft);
+  border-radius: 2px;
+  opacity: 0.3;
+  z-index: -1;
+}
+
+/* Floating decorative elements */
+.float-decor {
+  position: absolute;
+  font-family: 'Tiro Devanagari Hindi', serif;
+  font-size: 80px;
+  color: var(--brand);
+  opacity: 0.12;
+  pointer-events: none;
+  user-select: none;
+}
+.float-decor.d1 { top: 8%; right: -6%; transform: rotate(-15deg); }
+.float-decor.d2 { bottom: 10%; left: -8%; transform: rotate(12deg); font-size: 120px; }
+
+/* ============ LANGUAGE TICKER ============ */
+.language-ticker {
+  background: var(--ink);
+  color: var(--cream);
+  padding: 22px 0;
+  overflow: hidden;
+  position: relative;
+  z-index: 2;
+}
+
+.ticker-track {
+  display: flex;
+  gap: 40px;
+  animation: scroll 45s linear infinite;
+  white-space: nowrap;
+}
+
+.ticker-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  font-family: 'Fraunces', serif;
+  font-size: 26px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.ticker-item::after {
+  content: '✦';
+  color: var(--brand);
+  font-size: 18px;
+}
+
+.ticker-item .dev-word {
+  font-family: 'Tiro Devanagari Hindi', serif;
+  color: var(--brand);
+}
+
+@keyframes scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* ============ SECTION HEADERS ============ */
+.section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 48px;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+.section-eyebrow {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--brand);
+  margin-bottom: 16px;
+}
+
+.section-title {
+  font-family: 'Fraunces', serif;
+  font-weight: 500;
+  font-size: clamp(36px, 4.5vw, 58px);
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  max-width: 700px;
+}
+
+.section-title em { color: var(--brand); font-style: italic; font-weight: 400; }
+.section-title .dev { font-family: 'Tiro Devanagari Hindi', serif; font-style: normal; color: var(--ink); }
+
+.section-blurb {
+  font-size: 16px;
+  color: var(--ink-soft);
+  max-width: 320px;
+  line-height: 1.55;
+}
+
+/* ============ DRAMAS REEL ============ */
+.dramas {
+  padding: 120px 0 80px;
+  position: relative;
+}
+
+.genre-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 40px;
+  padding-bottom: 32px;
+  border-bottom: 1px dashed rgba(26, 15, 8, 0.15);
+}
+
+.genre-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  background: transparent;
+  border: 1px solid rgba(26, 15, 8, 0.15);
+  border-radius: 999px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.genre-chip:hover {
+  background: var(--ink);
+  color: var(--cream);
+  border-color: var(--ink);
+}
+
+.genre-chip:hover .gc-dot { background: var(--brand); }
+
+.genre-chip em {
+  font-style: normal;
+  font-family: 'Fraunces', serif;
+  font-weight: 600;
+  font-size: 12px;
+  color: var(--brand);
+}
+
+.genre-chip:hover em { color: var(--cream); opacity: 0.7; }
+
+.gc-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--brand);
+  transition: background 0.2s;
+}
+
+.reel-wrapper {
+  position: relative;
+  margin: 0 -32px;
+  padding: 0 32px;
+}
+
+.reel {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 300px;
+  gap: 20px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding: 8px 0 32px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--brand) transparent;
+}
+
+.reel::-webkit-scrollbar { height: 6px; }
+.reel::-webkit-scrollbar-track { background: rgba(26,15,8,0.06); border-radius: 3px; }
+.reel::-webkit-scrollbar-thumb { background: var(--brand); border-radius: 3px; }
+
+.drama-card {
+  scroll-snap-align: start;
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.3s;
+}
+
+.drama-card:hover { transform: translateY(-6px); }
+
+.poster {
+  position: relative;
+  aspect-ratio: 3/4;
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 14px;
+  box-shadow:
+    0 2px 0 rgba(26, 15, 8, 0.08),
+    0 20px 40px -16px rgba(26, 15, 8, 0.3);
+  transition: all 0.3s;
+}
+
+.drama-card:hover .poster {
+  box-shadow:
+    0 2px 0 rgba(26, 15, 8, 0.08),
+    0 30px 50px -16px rgba(26, 15, 8, 0.4);
+}
+
+.poster-grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='100'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/><feColorMatrix values='0 0 0 0 0.1 0 0 0 0 0.06 0 0 0 0 0.03 0 0 0 0.4 0'/></filter><rect width='100' height='100' filter='url(%23n)'/></svg>");
+  opacity: 0.4;
+  mix-blend-mode: overlay;
+}
+
+.poster-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: var(--cream);
+  color: var(--ink);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 5px 10px;
+  border-radius: 3px;
+  z-index: 3;
+}
+
+.poster-eps {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: rgba(26, 15, 8, 0.85);
+  color: var(--cream);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 5px 9px;
+  border-radius: 3px;
+  z-index: 3;
+  backdrop-filter: blur(4px);
+}
+
+.poster-title-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 20px 16px 14px;
+  background: linear-gradient(180deg, transparent, rgba(0,0,0,0.7));
+  color: var(--cream);
+  z-index: 3;
+}
+
+.poster-title-overlay .t {
+  font-family: 'Fraunces', serif;
+  font-weight: 700;
+  font-size: 22px;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.poster-title-overlay .t-dev {
+  font-family: 'Tiro Devanagari Hindi', serif;
+  font-size: 22px;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.poster-title-overlay .sub {
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+
+.drama-info {
+  padding: 0 4px;
+}
+
+.drama-hook {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-size: 15px;
+  color: var(--ink-soft);
+  line-height: 1.35;
+}
+
+/* ============ PILLARS ============ */
+.pillars {
+  padding: 80px 0;
+  background: var(--cream-deep);
+  position: relative;
+}
+
+.pillar-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  background: rgba(26,15,8,0.1);
+  border: 1px solid rgba(26,15,8,0.1);
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.pillar {
+  background: var(--cream-deep);
+  padding: 48px 36px;
+  transition: background 0.3s;
+}
+
+.pillar:hover { background: var(--cream); }
+
+.pillar-num {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-size: 48px;
+  color: var(--brand);
+  line-height: 1;
+  margin-bottom: 28px;
+  font-weight: 400;
+}
+
+.pillar-title {
+  font-family: 'Fraunces', serif;
+  font-weight: 600;
+  font-size: 26px;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  margin-bottom: 14px;
+  color: var(--ink);
+}
+
+.pillar-title .dev { font-family: 'Tiro Devanagari Hindi', serif; color: var(--brand); font-weight: 400; }
+
+.pillar-text {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+
+/* ============ MAP ============ */
+.map-section {
+  padding: 120px 0;
+  position: relative;
+}
+
+.map-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+}
+
+.map-visual {
+  position: relative;
+  aspect-ratio: 1/1.1;
+}
+
+.map-visual svg {
+  width: 100%;
+  height: 100%;
+}
+
+.map-pin {
+  cursor: pointer;
+}
+
+.map-pin-dot {
+  fill: var(--brand);
+  transition: all 0.2s;
+}
+
+.map-pin:hover .map-pin-dot { r: 10; fill: var(--ink); }
+.map-pin:hover .map-pin-ring { opacity: 0.3; }
+
+.map-pin-ring {
+  fill: none;
+  stroke: var(--brand);
+  stroke-width: 2;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.map-pin-label {
+  font-family: 'Fraunces', serif;
+  font-weight: 600;
+  font-size: 11px;
+  fill: var(--ink);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.map-pin:hover .map-pin-label { opacity: 1; }
+
+.language-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+  background: rgba(26,15,8,0.08);
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(26,15,8,0.08);
+}
+
+.lang-chip {
+  background: var(--cream);
+  padding: 18px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  transition: background 0.2s;
+  cursor: pointer;
+}
+
+.lang-chip:hover { background: var(--cream-deep); }
+
+.lang-chip .l-name {
+  font-family: 'Fraunces', serif;
+  font-weight: 600;
+  font-size: 17px;
+  letter-spacing: -0.01em;
+}
+
+.lang-chip .l-dev {
+  font-family: 'Tiro Devanagari Hindi', serif;
+  font-size: 13px;
+  color: var(--ink-soft);
+  margin-top: 2px;
+}
+
+.lang-chip .l-count {
+  font-family: 'Fraunces', serif;
+  font-size: 14px;
+  color: var(--brand);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+/* ============ DOWNLOAD CTA ============ */
+.download {
+  padding: 100px 0 120px;
+  background: var(--ink);
+  color: var(--cream);
+  position: relative;
+  overflow: hidden;
+}
+
+.download::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 70% 30%, rgba(245, 61, 0, 0.2), transparent 50%);
+  pointer-events: none;
+}
+
+.download-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 60px;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+}
+
+.download h2 {
+  font-family: 'Fraunces', serif;
+  font-weight: 500;
+  font-size: clamp(40px, 5vw, 64px);
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  margin-bottom: 20px;
+}
+
+.download h2 em { color: var(--brand); font-style: italic; font-weight: 400; }
+.download h2 .dev { font-family: 'Tiro Devanagari Hindi', serif; font-style: normal; }
+
+.download-sub {
+  font-size: 18px;
+  line-height: 1.55;
+  color: rgba(254, 245, 233, 0.75);
+  margin-bottom: 36px;
+  max-width: 480px;
+}
+
+.download .hero-cta .store-btn {
+  background: var(--cream);
+  color: var(--ink);
+  border-color: var(--cream);
+}
+
+.download .hero-cta .store-btn:hover {
+  background: var(--brand);
+  color: var(--cream);
+  border-color: var(--brand);
+}
+
+.phone-mock {
+  position: relative;
+  width: 100%;
+  max-width: 300px;
+  margin: 0 auto;
+  aspect-ratio: 1/2;
+  background: #111;
+  border-radius: 36px;
+  padding: 10px;
+  box-shadow:
+    0 30px 60px -10px rgba(0,0,0,0.6),
+    inset 0 0 0 2px rgba(255,255,255,0.05);
+  transform: rotate(6deg);
+}
+
+.phone-screen {
+  width: 100%;
+  height: 100%;
+  border-radius: 28px;
+  background: linear-gradient(180deg, #5c1a1b 0%, #f53d00 100%);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.phone-notch {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 72px;
+  height: 18px;
+  background: #111;
+  border-radius: 10px;
+  z-index: 5;
+}
+
+.phone-status {
+  padding: 48px 20px 14px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--cream);
+  opacity: 0.95;
+}
+
+.phone-hero {
+  flex: 1;
+  padding: 10px 18px 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  color: var(--cream);
+  position: relative;
+}
+
+.phone-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='100'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/><feColorMatrix values='0 0 0 0 0.2 0 0 0 0 0.1 0 0 0 0 0.05 0 0 0 0.3 0'/></filter><rect width='100' height='100' filter='url(%23n)'/></svg>");
+  opacity: 0.6;
+  mix-blend-mode: overlay;
+}
+
+.phone-badge {
+  background: rgba(0,0,0,0.4);
+  backdrop-filter: blur(8px);
+  color: var(--cream);
+  font-size: 9px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 4px 8px;
+  border-radius: 3px;
+  align-self: flex-start;
+  margin-bottom: 10px;
+  position: relative;
+  z-index: 2;
+}
+
+.phone-title {
+  font-family: 'Fraunces', serif;
+  font-weight: 700;
+  font-size: 22px;
+  line-height: 1;
+  margin-bottom: 4px;
+  position: relative;
+  z-index: 2;
+}
+
+.phone-title-dev {
+  font-family: 'Tiro Devanagari Hindi', serif;
+  font-size: 26px;
+  line-height: 1;
+  margin-bottom: 6px;
+  position: relative;
+  z-index: 2;
+}
+
+.phone-meta {
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0.9;
+  position: relative;
+  z-index: 2;
+}
+
+.phone-playbar {
+  background: rgba(0,0,0,0.3);
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--cream);
+  position: relative;
+  z-index: 2;
+}
+
+.play-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--cream);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.play-btn::before {
+  content: '';
+  width: 0;
+  height: 0;
+  border-left: 9px solid var(--ink);
+  border-top: 6px solid transparent;
+  border-bottom: 6px solid transparent;
+  margin-left: 3px;
+}
+
+.play-label { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; }
+
+/* ============ FOOTER ============ */
+footer {
+  background: var(--cream-deep);
+  padding: 60px 0 40px;
+  border-top: 1px solid rgba(26,15,8,0.1);
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 40px;
+  margin-bottom: 40px;
+}
+
+.footer-logo {
+  font-family: 'Fraunces', serif;
+  font-weight: 700;
+  font-size: 28px;
+  letter-spacing: -0.02em;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.footer-tag {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-size: 15px;
+  color: var(--ink-soft);
+  max-width: 280px;
+  line-height: 1.5;
+}
+
+.footer-col h4 {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--brand);
+  margin-bottom: 18px;
+}
+
+.footer-col ul { list-style: none; }
+.footer-col li { margin-bottom: 10px; }
+.footer-col a {
+  color: var(--ink-soft);
+  text-decoration: none;
+  font-size: 14px;
+  transition: color 0.2s;
+}
+.footer-col a:hover { color: var(--brand); }
+
+.footer-bottom {
+  padding-top: 30px;
+  border-top: 1px solid rgba(26,15,8,0.1);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  color: var(--ink-soft);
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.footer-bottom .dev-om {
+  font-family: 'Tiro Devanagari Hindi', serif;
+  color: var(--brand);
+}
+
+/* ============ RESPONSIVE ============ */
+@media (max-width: 900px) {
+  .hero-inner,
+  .map-grid,
+  .download-grid { grid-template-columns: 1fr; }
+  .pillar-grid { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 30px; }
+  .hero-visual { max-width: 400px; margin: 0 auto; }
+  .nav-links { display: none; }
+  .hero { padding: 48px 0 60px; }
+  .dramas, .map-section { padding: 80px 0 60px; }
+}
+
+@media (max-width: 600px) {
+  .footer-grid { grid-template-columns: 1fr; }
+  .hero-stats { flex-wrap: wrap; gap: 20px; }
+}
+
+/* Entrance animations */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-up { animation: fadeUp 0.8s ease-out forwards; }
+.fade-up.delay-1 { animation-delay: 0.1s; opacity: 0; }
+.fade-up.delay-2 { animation-delay: 0.2s; opacity: 0; }
+.fade-up.delay-3 { animation-delay: 0.3s; opacity: 0; }
+.fade-up.delay-4 { animation-delay: 0.4s; opacity: 0; }
+
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="topnav">
+  <div class="nav-inner">
+    <div class="logo">in<span class="logo-dot"></span>culcate</div>
+    <ul class="nav-links">
+      <li><a href="#dramas">Shows</a></li>
+      <li><a href="#languages">Languages</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#creators">Partners</a></li>
+    </ul>
+    <a href="#download" class="nav-cta">Download App →</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero scan-lines">
+  <div class="float-decor d1 devanagari">ॐ</div>
+  <div class="float-decor d2 devanagari">कथा</div>
+
+  <div class="hero-inner">
+    <div class="hero-text">
+      <div class="eyebrow fade-up">Broadcasting Bharat, one story at a time</div>
+
+      <h1 class="fade-up delay-1">
+        The stories your<br>
+        <span class="dev">दादी</span> told you.<br>
+        And <em>three hundred</em> new ones.
+      </h1>
+
+      <p class="hero-sub fade-up delay-2">
+        Micro dramas in 12+ Indian languages, five minutes each. Mythology to mysteries, folklore to first love — a binge you can actually finish between the auto ride home and dinner. Four new episodes, every single week.
+      </p>
+
+      <div class="hero-cta fade-up delay-3">
+        <a href="#" class="store-btn">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/></svg>
+          <span>
+            <span class="small">Download on</span>
+            <span class="big">App Store</span>
+          </span>
+        </a>
+        <a href="#" class="store-btn">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M3.609 1.814L13.792 12 3.61 22.186a.996.996 0 0 1-.61-.92V2.734a1 1 0 0 1 .609-.92zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.198l2.807 1.626a1 1 0 0 1 0 1.73l-2.808 1.626L15.195 12l2.503-2.491zM5.864 2.658L16.802 8.99l-2.302 2.302-8.636-8.634z"/></svg>
+          <span>
+            <span class="small">Get it on</span>
+            <span class="big">Google Play</span>
+          </span>
+        </a>
+      </div>
+
+      <div class="hero-stats fade-up delay-4">
+        <div class="stat">
+          <div class="stat-num">300+</div>
+          <div class="stat-label">Episodes</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">12</div>
+          <div class="stat-label">Languages</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">5 min</div>
+          <div class="stat-label">Per episode</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">∞</div>
+          <div class="stat-label">Stories to tell</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="tv-frame">
+        <div class="tv-antenna left"><span class="antenna-tip"></span></div>
+        <div class="tv-antenna right"><span class="antenna-tip"></span></div>
+        <div class="tv-screen">
+          <div class="tv-content">
+            <div class="on-air">● ON AIR</div>
+            <div class="show-title-dev">महाभारत</div>
+            <div class="show-title">The Forgotten Ones</div>
+            <div class="show-meta">Episode 01 · Hindi · 4m 58s</div>
+          </div>
+        </div>
+        <div class="tv-knob k1"></div>
+        <div class="tv-knob k2"></div>
+      </div>
+      <div class="tv-shelf"></div>
+    </div>
+  </div>
+</section>
+
+<!-- LANGUAGE TICKER -->
+<div class="language-ticker">
+  <div class="ticker-track">
+    <span class="ticker-item">Hindi <span class="dev-word">हिन्दी</span></span>
+    <span class="ticker-item">Tamil <span class="dev-word">தமிழ்</span></span>
+    <span class="ticker-item">Telugu <span class="dev-word">తెలుగు</span></span>
+    <span class="ticker-item">Marathi <span class="dev-word">मराठी</span></span>
+    <span class="ticker-item">Bengali <span class="dev-word">বাংলা</span></span>
+    <span class="ticker-item">Kannada <span class="dev-word">ಕನ್ನಡ</span></span>
+    <span class="ticker-item">Malayalam <span class="dev-word">മലയാളം</span></span>
+    <span class="ticker-item">Gujarati <span class="dev-word">ગુજરાતી</span></span>
+    <span class="ticker-item">Punjabi <span class="dev-word">ਪੰਜਾਬੀ</span></span>
+    <span class="ticker-item">Odia <span class="dev-word">ଓଡ଼ିଆ</span></span>
+    <span class="ticker-item">Assamese <span class="dev-word">অসমীয়া</span></span>
+    <span class="ticker-item">Sanskrit <span class="dev-word">संस्कृतम्</span></span>
+    <!-- Duplicate for seamless loop -->
+    <span class="ticker-item">Hindi <span class="dev-word">हिन्दी</span></span>
+    <span class="ticker-item">Tamil <span class="dev-word">தமிழ்</span></span>
+    <span class="ticker-item">Telugu <span class="dev-word">తెలుగు</span></span>
+    <span class="ticker-item">Marathi <span class="dev-word">मराठी</span></span>
+    <span class="ticker-item">Bengali <span class="dev-word">বাংলা</span></span>
+    <span class="ticker-item">Kannada <span class="dev-word">ಕನ್ನಡ</span></span>
+    <span class="ticker-item">Malayalam <span class="dev-word">മലയാളം</span></span>
+    <span class="ticker-item">Gujarati <span class="dev-word">ગુજરાતી</span></span>
+    <span class="ticker-item">Punjabi <span class="dev-word">ਪੰਜਾਬੀ</span></span>
+    <span class="ticker-item">Odia <span class="dev-word">ଓଡ଼ିଆ</span></span>
+    <span class="ticker-item">Assamese <span class="dev-word">অসমীয়া</span></span>
+    <span class="ticker-item">Sanskrit <span class="dev-word">संस्कृतम्</span></span>
+  </div>
+</div>
+
+<!-- DRAMAS REEL -->
+<section class="dramas" id="dramas">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="section-eyebrow">Now Playing</span>
+        <h2 class="section-title">Six shows. Every <span class="dev">मूड.</span></h2>
+      </div>
+      <p class="section-blurb">From Mahabharata to murder mysteries. Four new episodes every week, across every language we speak.</p>
+    </div>
+
+    <div class="genre-strip">
+      <span class="genre-chip"><span class="gc-dot"></span>Mythology <em>48</em></span>
+      <span class="genre-chip"><span class="gc-dot"></span>Folklore <em>36</em></span>
+      <span class="genre-chip"><span class="gc-dot"></span>Thriller <em>32</em></span>
+      <span class="genre-chip"><span class="gc-dot"></span>Drama <em>42</em></span>
+      <span class="genre-chip"><span class="gc-dot"></span>Romance <em>28</em></span>
+      <span class="genre-chip"><span class="gc-dot"></span>Horror <em>18</em></span>
+      <span class="genre-chip"><span class="gc-dot"></span>Historical <em>24</em></span>
+      <span class="genre-chip"><span class="gc-dot"></span>Comedy <em>16</em></span>
+    </div>
+
+    <div class="reel-wrapper">
+      <div class="reel">
+
+        <!-- Card 1: Mahabharata -->
+        <a href="#" class="drama-card">
+          <div class="poster">
+            <svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;display:block;">
+              <defs>
+                <linearGradient id="bg1" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#5c1a1b"/>
+                  <stop offset="100%" stop-color="#2a0a0a"/>
+                </linearGradient>
+                <radialGradient id="glow1" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#f5c842" stop-opacity="0.5"/>
+                  <stop offset="100%" stop-color="#f5c842" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+              <rect width="300" height="400" fill="url(#bg1)"/>
+              <circle cx="150" cy="180" r="120" fill="url(#glow1)"/>
+              <!-- Bow silhouette -->
+              <g transform="translate(150,200)" fill="#f5c842">
+                <path d="M-60,-80 Q-90,0 -60,80 L-55,78 Q-80,0 -55,-78 Z"/>
+                <path d="M60,-80 Q90,0 60,80 L55,78 Q80,0 55,-78 Z"/>
+                <line x1="-55" y1="-78" x2="55" y2="-78" stroke="#f5c842" stroke-width="1.5"/>
+                <line x1="-55" y1="78" x2="55" y2="78" stroke="#f5c842" stroke-width="1.5"/>
+                <!-- Arrow -->
+                <line x1="0" y1="-60" x2="0" y2="60" stroke="#f5c842" stroke-width="2"/>
+                <polygon points="0,-60 -4,-50 4,-50" fill="#f5c842"/>
+                <polygon points="-3,55 0,65 3,55 0,60" fill="#f5c842"/>
+              </g>
+              <!-- Decorative sun rays -->
+              <g transform="translate(150,200)" stroke="#f5c842" stroke-width="0.5" opacity="0.4">
+                <line x1="0" y1="-140" x2="0" y2="-120"/>
+                <line x1="100" y1="-100" x2="85" y2="-85"/>
+                <line x1="140" y1="0" x2="120" y2="0"/>
+                <line x1="100" y1="100" x2="85" y2="85"/>
+                <line x1="-100" y1="-100" x2="-85" y2="-85"/>
+                <line x1="-140" y1="0" x2="-120" y2="0"/>
+                <line x1="-100" y1="100" x2="-85" y2="85"/>
+              </g>
+            </svg>
+            <div class="poster-grain"></div>
+            <div class="poster-badge">हिन्दी · Hindi</div>
+            <div class="poster-eps">24 EPS</div>
+            <div class="poster-title-overlay">
+              <div class="t-dev">महाभारत</div>
+              <div class="t">The Forgotten Ones</div>
+              <div class="sub">Mythology · Season 1</div>
+            </div>
+          </div>
+          <div class="drama-info">
+            <p class="drama-hook">"The stories the epic left out — told by those who lived them."</p>
+          </div>
+        </a>
+
+        <!-- Card 2: Kalbeliya -->
+        <a href="#" class="drama-card">
+          <div class="poster">
+            <svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;display:block;">
+              <defs>
+                <linearGradient id="bg2" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#2b1a5e"/>
+                  <stop offset="100%" stop-color="#0f0a2e"/>
+                </linearGradient>
+              </defs>
+              <rect width="300" height="400" fill="url(#bg2)"/>
+              <!-- Moon -->
+              <circle cx="220" cy="100" r="40" fill="#f7e6cf" opacity="0.95"/>
+              <circle cx="232" cy="95" r="38" fill="#2b1a5e"/>
+              <!-- Snake coil -->
+              <g stroke="#ec4899" fill="none" stroke-width="3" opacity="0.9" transform="translate(150,260)">
+                <path d="M-70,0 Q-70,-40 -30,-40 Q10,-40 10,0 Q10,40 50,40 Q80,40 80,10" stroke-linecap="round"/>
+                <path d="M-65,5 Q-65,-35 -25,-35 Q15,-35 15,5 Q15,45 55,45 Q75,45 75,15" stroke-linecap="round" opacity="0.5"/>
+                <!-- Snake head -->
+                <path d="M80,10 Q92,10 92,0 Q92,-8 85,-8" stroke-linecap="round" fill="#ec4899"/>
+                <circle cx="88" cy="-3" r="1.5" fill="#f7e6cf"/>
+              </g>
+              <!-- Dancer -->
+              <g fill="#f5c842" transform="translate(110,200)">
+                <!-- Head -->
+                <circle cx="0" cy="0" r="12"/>
+                <!-- Body -->
+                <path d="M-8,10 Q-15,50 -20,90 L20,90 Q15,50 8,10 Z"/>
+                <!-- Arms raised -->
+                <path d="M-6,15 Q-40,5 -55,-20 L-50,-22 Q-35,0 -3,20 Z"/>
+                <path d="M6,15 Q40,5 55,-20 L50,-22 Q35,0 3,20 Z"/>
+                <!-- Skirt flare -->
+                <path d="M-20,90 L-45,130 L45,130 L20,90 Z" opacity="0.85"/>
+              </g>
+              <!-- Small sparkles -->
+              <g fill="#ec4899" opacity="0.7">
+                <circle cx="60" cy="80" r="2"/>
+                <circle cx="240" cy="200" r="2"/>
+                <circle cx="50" cy="320" r="1.5"/>
+                <circle cx="200" cy="340" r="1.5"/>
+              </g>
+            </svg>
+            <div class="poster-grain"></div>
+            <div class="poster-badge">राजस्थानी · Rajasthani</div>
+            <div class="poster-eps">16 EPS</div>
+            <div class="poster-title-overlay">
+              <div class="t">Kalbeliya</div>
+              <div class="sub">Folklore · Rajasthan</div>
+            </div>
+          </div>
+          <div class="drama-info">
+            <p class="drama-hook">"The snake charmers who danced their way into legend."</p>
+          </div>
+        </a>
+
+        <!-- Card 3: Akka Mahadevi -->
+        <a href="#" class="drama-card">
+          <div class="poster">
+            <svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;display:block;">
+              <defs>
+                <linearGradient id="bg3" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#2d4a2a"/>
+                  <stop offset="100%" stop-color="#14231a"/>
+                </linearGradient>
+              </defs>
+              <rect width="300" height="400" fill="url(#bg3)"/>
+              <!-- Hills -->
+              <path d="M0,280 Q75,230 150,260 Q225,290 300,240 L300,400 L0,400 Z" fill="#1a2e1a" opacity="0.8"/>
+              <path d="M0,320 Q75,290 150,310 Q225,330 300,300 L300,400 L0,400 Z" fill="#0d1a0d"/>
+              <!-- Sun -->
+              <circle cx="150" cy="120" r="55" fill="#f7e6cf" opacity="0.9"/>
+              <circle cx="150" cy="120" r="55" fill="none" stroke="#f7e6cf" stroke-width="1" opacity="0.4"/>
+              <circle cx="150" cy="120" r="70" fill="none" stroke="#f7e6cf" stroke-width="0.5" opacity="0.25"/>
+              <!-- Walking figure silhouette -->
+              <g fill="#f7e6cf" transform="translate(150,200)">
+                <!-- Flowing hair -->
+                <path d="M-12,-30 Q-35,-10 -40,30 Q-30,20 -15,15 Z" opacity="0.95"/>
+                <path d="M12,-30 Q35,-10 40,30 Q30,20 15,15 Z" opacity="0.95"/>
+                <!-- Head -->
+                <circle cx="0" cy="-25" r="10"/>
+                <!-- Body/flowing robe -->
+                <path d="M-10,-15 Q-18,20 -25,80 L25,80 Q18,20 10,-15 Z"/>
+              </g>
+              <!-- Small birds -->
+              <g fill="#f7e6cf" opacity="0.7">
+                <path d="M50,60 q3,-3 6,0 q3,-3 6,0" stroke="#f7e6cf" stroke-width="1.5" fill="none"/>
+                <path d="M230,80 q3,-3 6,0 q3,-3 6,0" stroke="#f7e6cf" stroke-width="1.5" fill="none"/>
+                <path d="M220,40 q2,-2 4,0 q2,-2 4,0" stroke="#f7e6cf" stroke-width="1.5" fill="none"/>
+              </g>
+            </svg>
+            <div class="poster-grain"></div>
+            <div class="poster-badge">ಕನ್ನಡ · Kannada</div>
+            <div class="poster-eps">18 EPS</div>
+            <div class="poster-title-overlay">
+              <div class="t">Akka Mahadevi</div>
+              <div class="sub">12th Century · Bhakti</div>
+            </div>
+          </div>
+          <div class="drama-info">
+            <p class="drama-hook">"She walked away from everything. Even her clothes."</p>
+          </div>
+        </a>
+
+        <!-- Card 4: Jagannath -->
+        <a href="#" class="drama-card">
+          <div class="poster">
+            <svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;display:block;">
+              <defs>
+                <linearGradient id="bg4" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#f53d00"/>
+                  <stop offset="100%" stop-color="#b82d00"/>
+                </linearGradient>
+              </defs>
+              <rect width="300" height="400" fill="url(#bg4)"/>
+              <!-- Temple chariot silhouette -->
+              <g fill="#1a0f08">
+                <!-- Base platform -->
+                <rect x="50" y="280" width="200" height="20"/>
+                <!-- Wheels -->
+                <circle cx="85" cy="310" r="20"/>
+                <circle cx="215" cy="310" r="20"/>
+                <circle cx="85" cy="310" r="14" fill="#f53d00"/>
+                <circle cx="215" cy="310" r="14" fill="#f53d00"/>
+                <line x1="85" y1="290" x2="85" y2="330" stroke="#1a0f08" stroke-width="2"/>
+                <line x1="65" y1="310" x2="105" y2="310" stroke="#1a0f08" stroke-width="2"/>
+                <line x1="71" y1="296" x2="99" y2="324" stroke="#1a0f08" stroke-width="2"/>
+                <line x1="99" y1="296" x2="71" y2="324" stroke="#1a0f08" stroke-width="2"/>
+                <line x1="215" y1="290" x2="215" y2="330" stroke="#1a0f08" stroke-width="2"/>
+                <line x1="195" y1="310" x2="235" y2="310" stroke="#1a0f08" stroke-width="2"/>
+                <line x1="201" y1="296" x2="229" y2="324" stroke="#1a0f08" stroke-width="2"/>
+                <line x1="229" y1="296" x2="201" y2="324" stroke="#1a0f08" stroke-width="2"/>
+                <!-- Tiered temple structure -->
+                <rect x="70" y="230" width="160" height="50"/>
+                <polygon points="70,230 230,230 215,200 85,200"/>
+                <rect x="95" y="150" width="110" height="50"/>
+                <polygon points="95,150 205,150 190,120 110,120"/>
+                <rect x="120" y="70" width="60" height="50"/>
+                <polygon points="120,70 180,70 165,40 135,40"/>
+                <!-- Pinnacle -->
+                <rect x="145" y="20" width="10" height="20"/>
+                <circle cx="150" cy="15" r="6"/>
+              </g>
+              <!-- Devotees silhouettes -->
+              <g fill="#1a0f08" opacity="0.4">
+                <circle cx="30" cy="350" r="5"/>
+                <rect x="27" y="355" width="6" height="15"/>
+                <circle cx="45" cy="355" r="5"/>
+                <rect x="42" y="360" width="6" height="15"/>
+                <circle cx="260" cy="350" r="5"/>
+                <rect x="257" y="355" width="6" height="15"/>
+                <circle cx="275" cy="355" r="5"/>
+                <rect x="272" y="360" width="6" height="15"/>
+              </g>
+            </svg>
+            <div class="poster-grain"></div>
+            <div class="poster-badge">ଓଡ଼ିଆ · Odia</div>
+            <div class="poster-eps">20 EPS</div>
+            <div class="poster-title-overlay">
+              <div class="t">Jagannath</div>
+              <div class="sub">Puri · Origin Story</div>
+            </div>
+          </div>
+          <div class="drama-info">
+            <p class="drama-hook">"Before the temple, there was a tribe — and a wooden god in the forest."</p>
+          </div>
+        </a>
+
+        <!-- Card 5: North Chennai 02 (Tamil Thriller) -->
+        <a href="#" class="drama-card">
+          <div class="poster">
+            <svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;display:block;">
+              <defs>
+                <linearGradient id="bg5" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#0a1428"/>
+                  <stop offset="55%" stop-color="#1a1f3d"/>
+                  <stop offset="100%" stop-color="#000000"/>
+                </linearGradient>
+                <radialGradient id="glow5" cx="30%" cy="78%" r="55%">
+                  <stop offset="0%" stop-color="#f5a942" stop-opacity="0.35"/>
+                  <stop offset="100%" stop-color="#f5a942" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+              <rect width="300" height="400" fill="url(#bg5)"/>
+              <rect width="300" height="400" fill="url(#glow5)"/>
+              <!-- Horizon line -->
+              <rect y="258" width="300" height="1.5" fill="#000" opacity="0.7"/>
+              <!-- Port cranes silhouettes -->
+              <g fill="#000">
+                <rect x="40" y="135" width="3" height="125"/>
+                <rect x="35" y="135" width="48" height="3"/>
+                <rect x="78" y="138" width="2" height="18"/>
+                <rect x="40" y="160" width="22" height="2"/>
+                <rect x="180" y="165" width="3" height="95"/>
+                <rect x="158" y="165" width="45" height="3"/>
+                <rect x="162" y="168" width="2" height="12"/>
+                <!-- Docked ship -->
+                <rect x="208" y="248" width="65" height="13"/>
+                <rect x="218" y="238" width="45" height="11"/>
+                <rect x="234" y="220" width="3" height="20"/>
+                <rect x="250" y="224" width="2" height="16"/>
+              </g>
+              <!-- Harbor lights -->
+              <g fill="#f5a942">
+                <circle cx="43" cy="145" r="1.5"/>
+                <circle cx="183" cy="175" r="1.5"/>
+                <circle cx="238" cy="236" r="1"/>
+                <circle cx="248" cy="236" r="1"/>
+                <circle cx="258" cy="236" r="1"/>
+              </g>
+              <!-- Street lamp glow -->
+              <g fill="#f5a942">
+                <circle cx="85" cy="315" r="2.5"/>
+                <circle cx="85" cy="315" r="8" opacity="0.25"/>
+                <circle cx="225" cy="320" r="2.5"/>
+                <circle cx="225" cy="320" r="8" opacity="0.25"/>
+              </g>
+              <!-- Figure silhouette bottom right -->
+              <g fill="#000">
+                <ellipse cx="220" cy="328" rx="14" ry="18"/>
+                <path d="M198,360 Q198,340 210,330 Q222,328 232,332 Q244,344 244,370 L196,370 Z"/>
+                <rect x="215" y="340" width="3" height="15"/>
+              </g>
+              <!-- Cigarette ember -->
+              <circle cx="236" cy="338" r="2" fill="#f53d00"/>
+              <circle cx="236" cy="338" r="5" fill="#f53d00" opacity="0.35"/>
+              <!-- Rain streaks -->
+              <g stroke="#f7e6cf" stroke-width="0.4" opacity="0.35">
+                <line x1="30" y1="50" x2="20" y2="75"/>
+                <line x1="85" y1="30" x2="75" y2="55"/>
+                <line x1="140" y1="60" x2="130" y2="88"/>
+                <line x1="195" y1="40" x2="185" y2="68"/>
+                <line x1="250" y1="85" x2="240" y2="112"/>
+                <line x1="275" y1="22" x2="265" y2="48"/>
+                <line x1="60" y1="100" x2="50" y2="125"/>
+                <line x1="210" y1="130" x2="200" y2="155"/>
+              </g>
+            </svg>
+            <div class="poster-grain"></div>
+            <div class="poster-badge">தமிழ் · Tamil</div>
+            <div class="poster-eps">14 EPS</div>
+            <div class="poster-title-overlay">
+              <div class="t">North Chennai 02</div>
+              <div class="sub">Thriller · Chennai Port Noir</div>
+            </div>
+          </div>
+          <div class="drama-info">
+            <p class="drama-hook">"In the shadow of the port, every fish has a story. This one has a body."</p>
+          </div>
+        </a>
+
+        <!-- Card 6: First Class (Bengali Romance) -->
+        <a href="#" class="drama-card">
+          <div class="poster">
+            <svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;display:block;">
+              <defs>
+                <linearGradient id="bg6" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#8b3a3a"/>
+                  <stop offset="55%" stop-color="#d4826b"/>
+                  <stop offset="100%" stop-color="#f5b48a"/>
+                </linearGradient>
+              </defs>
+              <rect width="300" height="400" fill="url(#bg6)"/>
+              <!-- Train window frame (outer) -->
+              <rect x="25" y="55" width="250" height="290" fill="#1a0f08" rx="22"/>
+              <!-- Inside window -->
+              <rect x="35" y="65" width="230" height="270" fill="#3d1f15" rx="16"/>
+              <!-- Distant sunset inside window -->
+              <rect x="35" y="65" width="230" height="140" fill="#c25a3a" rx="16"/>
+              <ellipse cx="150" cy="155" rx="40" ry="22" fill="#f5c842" opacity="0.9"/>
+              <ellipse cx="150" cy="155" rx="60" ry="10" fill="#f5a942" opacity="0.4"/>
+              <!-- Motion blur lines (landscape zipping past) -->
+              <g stroke="#2a1a10" stroke-width="2.5" opacity="0.5">
+                <line x1="35" y1="215" x2="265" y2="215"/>
+                <line x1="35" y1="232" x2="265" y2="232"/>
+                <line x1="35" y1="248" x2="265" y2="248"/>
+                <line x1="35" y1="265" x2="265" y2="265"/>
+                <line x1="35" y1="285" x2="265" y2="285"/>
+                <line x1="35" y1="305" x2="265" y2="305"/>
+              </g>
+              <!-- Two figures facing each other -->
+              <!-- Left figure -->
+              <g fill="#1a0f08">
+                <ellipse cx="95" cy="245" rx="20" ry="24"/>
+                <path d="M75,268 Q70,330 82,360 L118,360 Q120,330 115,268 Z"/>
+              </g>
+              <!-- Right figure -->
+              <g fill="#1a0f08">
+                <ellipse cx="205" cy="245" rx="20" ry="24"/>
+                <path d="M185,268 Q180,330 192,360 L228,360 Q230,330 225,268 Z"/>
+              </g>
+              <!-- Rain droplets on the "glass" (outside the main silhouettes) -->
+              <g opacity="0.5">
+                <path d="M55,90 Q57,105 55,118" stroke="#f7e6cf" stroke-width="1" fill="none"/>
+                <path d="M245,100 Q247,115 245,128" stroke="#f7e6cf" stroke-width="1" fill="none"/>
+                <path d="M250,180 Q252,195 250,208" stroke="#f7e6cf" stroke-width="1" fill="none"/>
+                <path d="M50,175 Q52,190 50,203" stroke="#f7e6cf" stroke-width="1" fill="none"/>
+              </g>
+              <g fill="#f7e6cf" opacity="0.5">
+                <circle cx="55" cy="90" r="1.5"/>
+                <circle cx="245" cy="100" r="1.5"/>
+                <circle cx="250" cy="180" r="1.2"/>
+                <circle cx="50" cy="175" r="1.2"/>
+                <circle cx="78" cy="130" r="1"/>
+                <circle cx="230" cy="140" r="1"/>
+              </g>
+              <!-- Small bird in distance -->
+              <g stroke="#1a0f08" stroke-width="1" fill="none" opacity="0.6">
+                <path d="M100,120 q4,-3 8,0 q4,-3 8,0"/>
+                <path d="M180,135 q3,-3 6,0 q3,-3 6,0"/>
+              </g>
+            </svg>
+            <div class="poster-grain"></div>
+            <div class="poster-badge">বাংলা · Bengali</div>
+            <div class="poster-eps">12 EPS</div>
+            <div class="poster-title-overlay">
+              <div class="t">First Class</div>
+              <div class="sub">Romance · Howrah Local</div>
+            </div>
+          </div>
+          <div class="drama-info">
+            <p class="drama-hook">"The 7:42 to Howrah. Same compartment. Same monsoon. Fifteen minutes that changed everything."</p>
+          </div>
+        </a>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PILLARS -->
+<section class="pillars" id="about">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="section-eyebrow">Why in.culcate</span>
+        <h2 class="section-title">Built for <em>our</em> phones. Rooted in <span class="dev">हमारी</span> stories.</h2>
+      </div>
+    </div>
+
+    <div class="pillar-grid">
+      <div class="pillar">
+        <div class="pillar-num">01</div>
+        <h3 class="pillar-title">Your language, your <span class="dev">कथा</span>.</h3>
+        <p class="pillar-text">Not dubbed. Not subtitled. Written, voiced, and performed natively in 12+ Indian languages — because a Kannada story deserves to sound Kannada, not translated.</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-num">02</div>
+        <h3 class="pillar-title">Five minutes, one story.</h3>
+        <p class="pillar-text">Made for the way you actually watch — in the auto, between classes, waiting for dal to cook. Every episode is a complete emotional arc, not a cliffhanger farm.</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-num">03</div>
+        <h3 class="pillar-title">From <span class="dev">महाभारत</span> to murder mysteries.</h3>
+        <p class="pillar-text">Mythology is our soul — but you'll also find thrillers set in Mumbai chawls, romances on Kolkata locals, horror from your nani's village, and comedies that actually make you laugh. Every genre, unmistakably Indian.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MAP SECTION -->
+<section class="map-section" id="languages">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="section-eyebrow">Bharat, mapped</span>
+        <h2 class="section-title">Every state has a <em>story</em>. We're after <span class="dev">सब.</span></h2>
+      </div>
+      <p class="section-blurb">From Kashmir to Kanyakumari. Mythology, mysteries, romances and more — in the language you grew up dreaming in.</p>
+    </div>
+
+    <div class="map-grid">
+      <div class="map-visual">
+        <svg viewBox="0 0 500 550" xmlns="http://www.w3.org/2000/svg">
+          <!-- Simplified India outline (stylized, hand-drawn feel) -->
+          <defs>
+            <filter id="roughen" x="-5%" y="-5%" width="110%" height="110%">
+              <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" result="noise"/>
+              <feDisplacementMap in="SourceGraphic" in2="noise" scale="2"/>
+            </filter>
+          </defs>
+
+          <!-- Main India shape - simplified stylized outline -->
+          <path d="M 200,30 Q 190,40 210,50 Q 240,48 265,60 Q 290,75 310,90 Q 325,100 340,115 L 355,130 Q 360,140 355,152 L 350,170 Q 355,185 365,195 L 380,210 Q 395,225 400,240 L 405,260 Q 415,285 420,310 Q 425,340 420,370 L 410,395 Q 400,420 385,440 L 365,465 Q 340,490 310,500 Q 290,508 280,490 Q 268,470 258,450 L 240,410 Q 225,380 210,355 L 195,320 Q 180,290 170,270 L 155,240 Q 140,215 130,200 L 115,175 Q 105,155 115,140 L 130,120 Q 150,95 170,75 Q 185,55 200,30 Z"
+                fill="#f7e6cf"
+                stroke="#1a0f08"
+                stroke-width="2.5"
+                stroke-linejoin="round"
+                filter="url(#roughen)"/>
+
+          <!-- Kashmir bump -->
+          <path d="M 175,40 Q 185,25 210,25 Q 225,35 220,55 Q 205,50 195,55 Q 185,60 175,55 Z"
+                fill="#f7e6cf" stroke="#1a0f08" stroke-width="2.5" stroke-linejoin="round" filter="url(#roughen)"/>
+
+          <!-- Northeast -->
+          <path d="M 370,140 Q 410,130 440,150 Q 445,175 430,185 Q 410,180 390,175 Q 380,160 370,155 Z"
+                fill="#f7e6cf" stroke="#1a0f08" stroke-width="2.5" stroke-linejoin="round" filter="url(#roughen)"/>
+
+          <!-- Sri Lanka dot -->
+          <ellipse cx="310" cy="525" rx="18" ry="14" fill="#f7e6cf" stroke="#1a0f08" stroke-width="2" filter="url(#roughen)"/>
+
+          <!-- Decorative compass/om -->
+          <g transform="translate(80, 480)" opacity="0.4">
+            <circle r="22" fill="none" stroke="#1a0f08" stroke-width="1"/>
+            <circle r="18" fill="none" stroke="#1a0f08" stroke-width="0.5"/>
+            <text y="7" text-anchor="middle" font-family="Tiro Devanagari Hindi, serif" font-size="24" fill="#1a0f08">ॐ</text>
+          </g>
+
+          <!-- Language pins -->
+          <g class="map-pin" transform="translate(195,50)">
+            <circle class="map-pin-ring" r="16"/>
+            <circle class="map-pin-dot" r="6"/>
+            <text class="map-pin-label" x="0" y="-14" text-anchor="middle">Kashmiri</text>
+          </g>
+          <g class="map-pin" transform="translate(210,100)">
+            <circle class="map-pin-ring" r="16"/>
+            <circle class="map-pin-dot" r="6"/>
+            <text class="map-pin-label" x="0" y="-14" text-anchor="middle">Punjabi</text>
+          </g>
+          <g class="map-pin" transform="translate(175,170)">
+            <circle class="map-pin-ring" r="16"/>
+            <circle class="map-pin-dot" r="6"/>
+            <text class="map-pin-label" x="0" y="-14" text-anchor="middle">Gujarati</text>
+          </g>
+          <g class="map-pin" transform="translate(260,155)">
+            <circle class="map-pin-ring" r="16"/>
+            <circle class="map-pin-dot" r="6"/>
+            <text class="map-pin-label" x="0" y="-14" text-anchor="middle">Hindi</text>
+          </g>
+          <g class="map-pin" transform="translate(335,165)">
+            <circle class="map-pin-ring" r="16"/>
+            <circle class="map-pin-dot" r="6"/>
+            <text class="map-pin-label" x="0" y="-14" text-anchor="middle">Bengali</text>
+          </g>
+          <g class="map-pin" transform="translate(415,160)">
+            <circle class="map-pin-ring" r="16"/>
+            <circle class="map-pin-dot" r="6"/>
+            <text class="map-pin-label" x="0" y="-14" text-anchor="middle">Assamese</text>
+          </g>
+          <g class="map-pin" transform="translate(215,250)">
+            <circle class="map-pin-ring" r="16"/>
+            <circle class="map-pin-dot" r="6"/>
+            <text class="map-pin-label" x="0" y="-14" text-anchor="middle">Marathi</text>
+          </g>
+          <g class="map-pin" transform="translate(340,250)">
+            <circle class="map-pin-ring" r="16"/>
+            <circle class="map-pin-dot" r="6"/>
+            <text class="map-pin-label" x="0" y="-14" text-anchor="middle">Odia</text>
+          </g>
+          <g class="map-pin" transform="translate(240,330)">
+            <circle class="map-pin-ring" r="16"/>
+            <circle class="map-pin-dot" r="6"/>
+            <text class="map-pin-label" x="0" y="-14" text-anchor="middle">Kannada</text>
+          </g>
+          <g class="map-pin" transform="translate(310,350)">
+            <circle class="map-pin-ring" r="16"/>
+            <circle class="map-pin-dot" r="6"/>
+            <text class="map-pin-label" x="0" y="-14" text-anchor="middle">Telugu</text>
+          </g>
+          <g class="map-pin" transform="translate(260,440)">
+            <circle class="map-pin-ring" r="16"/>
+            <circle class="map-pin-dot" r="6"/>
+            <text class="map-pin-label" x="0" y="-14" text-anchor="middle">Malayalam</text>
+          </g>
+          <g class="map-pin" transform="translate(300,450)">
+            <circle class="map-pin-ring" r="16"/>
+            <circle class="map-pin-dot" r="6"/>
+            <text class="map-pin-label" x="0" y="-14" text-anchor="middle">Tamil</text>
+          </g>
+        </svg>
+      </div>
+
+      <div class="language-list">
+        <div class="lang-chip">
+          <div>
+            <div class="l-name">Hindi</div>
+            <div class="l-dev">हिन्दी</div>
+          </div>
+          <div class="l-count">48 episodes</div>
+        </div>
+        <div class="lang-chip">
+          <div>
+            <div class="l-name">Tamil</div>
+            <div class="l-dev">தமிழ்</div>
+          </div>
+          <div class="l-count">36 episodes</div>
+        </div>
+        <div class="lang-chip">
+          <div>
+            <div class="l-name">Telugu</div>
+            <div class="l-dev">తెలుగు</div>
+          </div>
+          <div class="l-count">32 episodes</div>
+        </div>
+        <div class="lang-chip">
+          <div>
+            <div class="l-name">Kannada</div>
+            <div class="l-dev">ಕನ್ನಡ</div>
+          </div>
+          <div class="l-count">28 episodes</div>
+        </div>
+        <div class="lang-chip">
+          <div>
+            <div class="l-name">Bengali</div>
+            <div class="l-dev">বাংলা</div>
+          </div>
+          <div class="l-count">26 episodes</div>
+        </div>
+        <div class="lang-chip">
+          <div>
+            <div class="l-name">Marathi</div>
+            <div class="l-dev">मराठी</div>
+          </div>
+          <div class="l-count">24 episodes</div>
+        </div>
+        <div class="lang-chip">
+          <div>
+            <div class="l-name">Malayalam</div>
+            <div class="l-dev">മലയാളം</div>
+          </div>
+          <div class="l-count">22 episodes</div>
+        </div>
+        <div class="lang-chip">
+          <div>
+            <div class="l-name">Gujarati</div>
+            <div class="l-dev">ગુજરાતી</div>
+          </div>
+          <div class="l-count">20 episodes</div>
+        </div>
+        <div class="lang-chip">
+          <div>
+            <div class="l-name">Punjabi</div>
+            <div class="l-dev">ਪੰਜਾਬੀ</div>
+          </div>
+          <div class="l-count">18 episodes</div>
+        </div>
+        <div class="lang-chip">
+          <div>
+            <div class="l-name">Odia</div>
+            <div class="l-dev">ଓଡ଼ିଆ</div>
+          </div>
+          <div class="l-count">16 episodes</div>
+        </div>
+        <div class="lang-chip">
+          <div>
+            <div class="l-name">Assamese</div>
+            <div class="l-dev">অসমীয়া</div>
+          </div>
+          <div class="l-count">12 episodes</div>
+        </div>
+        <div class="lang-chip">
+          <div>
+            <div class="l-name">Kashmiri</div>
+            <div class="l-dev">कॉशुर</div>
+          </div>
+          <div class="l-count">8 episodes</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DOWNLOAD CTA -->
+<section class="download" id="download">
+  <div class="container">
+    <div class="download-grid">
+      <div>
+        <h2>Three hundred stories.<br>One <span class="dev">ऐप.</span><br><em>Your pocket.</em></h2>
+        <p class="download-sub">
+          Download in.culcate free. New episodes every week. No ads on the first month — consider it chai on us.
+        </p>
+        <div class="hero-cta">
+          <a href="#" class="store-btn">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/></svg>
+            <span>
+              <span class="small">Download on</span>
+              <span class="big">App Store</span>
+            </span>
+          </a>
+          <a href="#" class="store-btn">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M3.609 1.814L13.792 12 3.61 22.186a.996.996 0 0 1-.61-.92V2.734a1 1 0 0 1 .609-.92zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.198l2.807 1.626a1 1 0 0 1 0 1.73l-2.808 1.626L15.195 12l2.503-2.491zM5.864 2.658L16.802 8.99l-2.302 2.302-8.636-8.634z"/></svg>
+            <span>
+              <span class="small">Get it on</span>
+              <span class="big">Google Play</span>
+            </span>
+          </a>
+        </div>
+      </div>
+
+      <div>
+        <div class="phone-mock">
+          <div class="phone-notch"></div>
+          <div class="phone-screen">
+            <div class="phone-status">
+              <span>9:41</span>
+              <span>●●●●● 5G</span>
+            </div>
+            <div class="phone-hero">
+              <div class="phone-badge">● NOW PLAYING</div>
+              <div class="phone-title-dev">अक्का महादेवी</div>
+              <div class="phone-title">Akka Mahadevi</div>
+              <div class="phone-meta">Ep. 07 · Kannada · 4m 42s</div>
+            </div>
+            <div class="phone-playbar">
+              <div class="play-btn"></div>
+              <div class="play-label">Tap to watch</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">in<span class="logo-dot" style="background: var(--brand);"></span>culcate</div>
+        <p class="footer-tag">"Bharat has a million stories. We're just picking up the first three hundred."</p>
+      </div>
+      <div class="footer-col">
+        <h4>Watch</h4>
+        <ul>
+          <li><a href="#">All shows</a></li>
+          <li><a href="#">New this week</a></li>
+          <li><a href="#">By language</a></li>
+          <li><a href="#">Mythology</a></li>
+          <li><a href="#">Folklore</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#">About</a></li>
+          <li><a href="#">Newsroom</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Partners</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Connect</h4>
+        <ul>
+          <li><a href="#">Instagram</a></li>
+          <li><a href="#">YouTube</a></li>
+          <li><a href="#">X / Twitter</a></li>
+          <li><a href="#">LinkedIn</a></li>
+          <li><a href="#">WhatsApp</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>© 2026 in.culcate · Made in Hyderabad with <span class="dev-om">प्रेम</span></div>
+      <div>Privacy · Terms · Content policy</div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
